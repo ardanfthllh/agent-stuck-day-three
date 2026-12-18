@@ -13,6 +13,9 @@ function validateEntry(text: string): void {
   if (text.trim().length === 0) {
     throw new Error("Entry must not be whitespace only.");
   }
+  if (text !== text.trim()) {
+    throw new Error("Entry must not start or end with whitespace.");
+  }
   if (text.includes("\n") || text.includes("\r")) {
     throw new Error("Entry must not contain line breaks.");
   }
